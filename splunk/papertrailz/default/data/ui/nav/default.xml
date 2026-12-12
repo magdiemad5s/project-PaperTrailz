@@ -1,0 +1,4 @@
+<nav search_view="search">
+  <view name="case_review" default="true"/>
+  <view name="search"/>
+</nav>

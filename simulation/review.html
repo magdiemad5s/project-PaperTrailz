@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperTrailz · Redirect investigation</title>
+<style>
+:root{--ink:#111d36;--soft:#56637a;--book:#2156cf;--meal:#b5481f;--edge:#d9e0eb;--pale:#f3f6fa;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:#f7f9fc}
+main,header>div{width:min(1160px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--edge)}
+header>div,.line,.top,.legend,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header>div{height:68px}
+.brand{font-weight:750;font-size:22px;letter-spacing:-1px;display:flex;align-items:center}
+.brand img{width:44px;height:44px;object-fit:contain;margin-left:-5px;margin-right:4px}
+code,.numeric,time,.tiny{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{font-size:.91em}
+.tiny{font-size:12px;font-weight:500;color:var(--soft)}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,39px);line-height:1.14;letter-spacing:-1.35px}h2{font-size:18px;line-height:1.36;letter-spacing:-.35px}
+main{padding-top:34px}
+main>p{max-width:790px;margin-top:10px;color:var(--soft)}
+.metrics,.plots,.shots{display:grid;gap:16px;margin:20px 0}
+.metrics{grid-template-columns:repeat(3,1fr)}
+.card,.panel,.shot{background:white;border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+.card{padding:19px 24px}
+.label,small{color:var(--soft);font-size:13px;display:block}
+.value{font-size:38px;letter-spacing:-1.5px;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums;margin:5px 0}
+.plots{grid-template-columns:minmax(0,2fr) minmax(260px,1fr)}
+.panel{padding:22px 24px;margin-bottom:18px}
+.plots .panel{margin:0}
+button,select,input{font:inherit;color:var(--ink);cursor:pointer}
+button,select,input{border:1px solid #cdd5e3;background:white;border-radius:7px;padding:8px 12px;font-size:14px}
+button:hover,select:hover{background:var(--pale)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8bb5ff;outline-offset:1px}
+input{cursor:text;min-width:0;width:215px}
+button:disabled{opacity:.5;cursor:default}
+.legend{font-size:12px;justify-content:flex-start;flex-wrap:wrap;margin-top:9px;gap:18px;color:var(--soft)}
+.dot:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--book);margin-right:6px}
+.dot.alt:before{background:var(--meal)}
+.graph{height:194px;display:flex;gap:4px;padding:16px 4px 0 0}
+.plot{flex:1;display:flex;align-items:stretch;min-width:0;gap:3px;position:relative;border-bottom:1px solid #b4c0d4}
+.bin{height:100%;position:relative;flex:1;display:flex;flex-direction:column-reverse;align-items:stretch;border:0;padding:0 3px;background:transparent;border-radius:2px;min-width:0;z-index:1}
+.bin:hover,.bin[aria-pressed=true]{background:#e3ebfa}
+.bar{display:block;background:var(--book);width:100%}
+.bar.alt{background:var(--meal)}
+.bin span:last-of-type{border-radius:3px 3px 0 0}
+.tick{position:absolute;left:50%;transform:translateX(-50%);font:11px var(--mono);bottom:-22px;color:var(--soft)}
+.axis{width:20px;position:relative;font:11px var(--mono);color:var(--soft)}
+.axis span{position:absolute;right:3px;transform:translateY(50%)}
+.grid{position:absolute;right:0;left:0;border-top:1px solid #e6eaf1}
+#hint{font-size:12px;margin-top:33px;min-height:19px;color:var(--soft)}
+.ring{height:156px;width:156px;border-radius:50%;display:grid;place-items:center;margin:16px auto}
+.hole{width:118px;height:118px;border-radius:50%;background:white;display:grid;align-content:center;text-align:center}
+.hole strong{font-size:27px}
+.pair{font-size:14px;margin-top:7px}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px;margin-top:13px}
+th,td{padding:12px;border-bottom:1px solid #e7ebf2}
+td:first-child,th:first-child{padding-left:1px}
+th{font-size:12px;color:var(--soft);font-weight:600}
+td time,td code{font-size:13px}
+tr:last-child td{border:0}
+td button{font-size:12px;padding:5px 10px}
+.shots{grid-template-columns:repeat(3,1fr);margin-top:12px}
+.shot{padding:0;text-align:left}
+.shot img{width:100%;display:block;border-bottom:1px solid var(--edge)}
+.shot .line{padding:11px 14px}
+dialog{border:1px solid #bdc8d9;border-radius:10px;width:min(840px,95vw);padding:20px;color:var(--ink)}
+dialog::backdrop{background:#05101fab}
+dialog pre{white-space:pre-wrap;word-break:break-all;font:14px/1.7 var(--mono)}
+dialog img{max-width:100%;margin-top:14px}
+footer{color:var(--soft);font-size:13px;margin-bottom:30px;flex-wrap:wrap}
+#page{font-size:13px;color:var(--soft)}
+.pager{display:flex;gap:6px}
+.pager button{padding:5px 12px}
+#filterMsg{display:block;margin-top:7px;color:var(--book);font-size:13px}
+@media(max-width:825px){.plots{grid-template-columns:1fr}.line,.top{flex-wrap:wrap}.card,.panel{padding:16px}.value{font-size:29px}.metrics{gap:7px}.shots{grid-template-columns:1fr}.shot .line{flex-wrap:nowrap}}
+@media(max-width:590px){header .tiny{font-size:10px}.metrics{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;align-items:center}.card .value{grid-column:2;grid-row:1/3;margin:0}.graph .bin{padding:0 1px}.tick{font-size:9px}.filters input{flex:1}.top{justify-content:start}header .brand{font-size:19px}.panel h2{font-size:16px}.plot{gap:1px}}
+@media print{body{background:white}*{print-color-adjust:exact}.panel,.card,.shot{break-inside:avoid}button{border:0}.top button,.filters,.pager{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><img src="@@LOGO@@" alt="">PaperTrailz</div><span class="tiny">PTZ-01 &nbsp; / &nbsp; Local simulation</span></div></header>
+<main>
+<div class="top"><h1>Where did the poster send visitors?</h1><button id="download">Export events ↓</button></div>
+<p id="intro"></p>
+<div class="metrics">
+ <div class="card"><div class="label">Redirects recorded</div><div id="total" class="value"></div><small id="validation"></small></div>
+ <div class="card"><div class="label">Sent to the meal fund</div><div id="alt" class="value" style="color:var(--meal)"></div><small id="altText"></small></div>
+ <div class="card"><div class="label">Time between changes</div><div class="value" id="duration"></div><small id="limits"></small></div>
+</div>
+<div class="plots">
+ <section class="panel">
+ <h2>Requests per minute</h2>
+ <div class="legend"><span class="dot">Textbooks · /books</span><span class="dot alt">Meals · /meals</span></div>
+ <div class="graph"><div class="axis" id="axis"></div><div class="plot" id="plot"></div></div>
+ <div id="hint" aria-live="polite"></div>
+ </section>
+ <section class="panel"><h2>Destination split</h2>
+ <div class="ring" id="ring"><div class="hole"><strong id="percentage"></strong><small>to /meals</small></div></div>
+ <div class="pair"><span class="dot">Textbook fund</span><b id="books"></b></div>
+ <div class="pair"><span class="dot alt">Meal fund</span><b id="meals"></b></div></section>
+</div>
+<section class="panel">
+<div class="line"><h2>Mapping changes</h2><small>E04 · Lab driver account</small></div>
+<div class="scroll"><table><thead><tr><th>Amman time</th><th>Recorded account</th><th>Previous path</th><th>New path</th><th>Event ID</th><th>Evidence</th></tr></thead><tbody id="changes"></tbody></table></div>
+</section>
+<h2>What the browser displayed</h2>
+<div class="shots" id="shots"></div>
+<section class="panel" id="requests">
+<div class="line"><h2>Request records</h2><div class="filters">
+<input id="query" type="search" placeholder="Search time, label or ID" aria-label="Search request records">
+<select id="fund" aria-label="Filter request destination"><option value="">Both funds</option><option>/books</option><option>/meals</option></select>
+<button id="reset">Reset</button></div></div>
+<span id="filterMsg" aria-live="polite"></span>
+<div class="scroll"><table><thead><tr><th>Amman time</th><th>Client label</th><th>Status</th><th>Location</th><th>Client receipt</th><th>Request ID</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="line" style="margin-top:12px"><span id="page"></span><div class="pager"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<footer><span>Offline evidence review · Counts include automated probes. Each receipt records one HTTP response.</span><code id="run"></code></footer>
+</main>
+<dialog id="detail"><div class="line"><h2 id="detailTitle"></h2><button id="close">Close</button></div><div id="content"></div></dialog>
+<script>
+const data = /*DATA*/;
+const images = /*IMAGES*/;
+const el=id=>document.getElementById(id);
+const set=(id,v)=>{el(id).textContent=v};
+const R=data.results, all=data.rows, req=all.filter(r=>r.event_type==="redirect");
+const changes=all.filter(r=>r.event_type==="change");
+const pct=(100*R.counts.during/R.requests).toFixed(1);
+const pad=n=>String(n).padStart(2,'0');
+const time=r=>r.amman.slice(11,19);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+set('intro','Link '+R.link+' on the CampusHope poster · '+all[0].amman.slice(0,10)+' · Amman time (UTC+03:00)');
+set('total',R.requests);set('validation',R.client_matches+' matching client receipts');
+set('alt',R.counts.during);set('altText',R.counts.before+' requests before the switch and '+R.counts.after+' after restoration');
+const seconds=Math.round(R.duration_seconds);
+set('duration',pad(Math.floor(seconds/60))+'m '+pad(seconds%60)+'s');
+set('limits',time(changes[0])+' – '+time(changes[1]));
+set('percentage',pct+'%');set('books',R.requests-R.counts.during);set('meals',R.counts.during);
+el('ring').style.background='conic-gradient(var(--meal) 0 '+pct+'%,var(--book) '+pct+'% 100%)';
+set('run',R.run);
+function detail(title,child){
+ set('detailTitle',title);el('content').replaceChildren(child);el('detail').showModal()
+}
+el('close').onclick=()=>el('detail').close();
+function addRecord(tbody,r,cells){
+ const tr=document.createElement('tr');
+ tr.innerHTML=cells.map(c=>'<td>'+c+'</td>').join('')+'<td><button>Inspect</button></td>';
+ tr.querySelector('button').onclick=()=>{const pre=document.createElement('pre');pre.textContent=JSON.stringify(r,null,2);detail('Event details',pre)};
+ el(tbody).append(tr)
+}
+for(const r of changes)addRecord('changes',r,['<time>'+r.amman.slice(11)+'</time>',r.actor,'<code>'+r.old_destination+'</code>','<code>'+r.new_destination+'</code>','<code>'+r.event_id.slice(0,12)+'</code>']);
+for(const [label,title] of [['baseline','Before the change'],['student','Student check'],['organizer','Organizer check']]){
+ const r=req.find(x=>x.client_label===label);
+ const btn=document.createElement('button');btn.className='shot';
+ const img=document.createElement('img');img.src=images[label];img.alt=title+' '+r.destination;
+ btn.append(img);btn.insertAdjacentHTML('beforeend','<div class="line"><b>'+title+'</b><time>'+time(r)+'</time></div>');
+ btn.onclick=()=>detail(title+' · '+time(r)+' · '+r.destination,img.cloneNode());
+ el('shots').append(btn)
+}
+let minute=null,offset=0;
+const step=8;
+const plot=el('plot');
+const first=Math.floor(req[0].epoch/60),last=Math.floor(req[req.length-1].epoch/60);
+const bins=Array.from({length:last-first+1},(_,i)=>{
+ const id=first+i, records=req.filter(r=>Math.floor(r.epoch/60)===id);
+ return {id,time:new Date((id*60+10800)*1000).toISOString().slice(11,16),books:records.filter(r=>r.destination==='/books').length,meals:records.filter(r=>r.destination==='/meals').length}
+});
+const max=Math.max(1,...bins.map(b=>b.books+b.meals));
+for(let y=0;y<=max;y++){
+ el('axis').insertAdjacentHTML('beforeend','<span style="bottom:'+100*y/max+'%">'+y+'</span>');
+ plot.insertAdjacentHTML('beforeend','<i class="grid" style="bottom:'+100*y/max+'%"></i>')
+}
+const defaultHint='Select a minute to filter the request records below.';
+set('hint',defaultHint);
+bins.forEach((bin,i)=>{
+ const btn=document.createElement('button');
+ const info=bin.time+'  ·  Textbooks '+bin.books+'  ·  Meals '+bin.meals;
+ btn.className='bin';btn.dataset.minute=bin.id;btn.setAttribute('aria-label',info);btn.title=info;
+ btn.innerHTML='<span class="bar" style="height:'+bin.books/max*100+'%"></span><span class="bar alt" style="height:'+bin.meals/max*100+'%"></span>';
+ if(i%Math.ceil(bins.length/6)===0)btn.insertAdjacentHTML('beforeend','<div class="tick">'+bin.time+'</div>');
+ btn.onmouseenter=btn.onfocus=()=>set('hint',info);
+ btn.onmouseleave=btn.onblur=()=>set('hint',defaultHint);
+ btn.onclick=()=>{minute=minute===bin.id?null:bin.id;offset=0;render();el('requests').scrollIntoView({block:'nearest'})};
+ plot.append(btn)
+});
+function render(){
+ const q=el('query').value.trim().toLowerCase(),fund=el('fund').value;
+ const selected=req.filter(r=>(!fund||r.destination===fund)&&(minute===null||Math.floor(r.epoch/60)===minute)&&[r.request_id,r.event_id,r.amman,r.client_label,r.destination].some(x=>x.toLowerCase().includes(q)));
+ el('rows').replaceChildren();
+ for(const r of selected.slice(offset,offset+step))addRecord('rows',r,
+ ['<time>'+r.amman.slice(11)+'</time>',escapeHTML(r.client_label),r.status,'<code>'+r.destination+'</code>',r.received_location===r.destination?'Matched':'Mismatch','<code>'+r.request_id.slice(0,12)+'</code>']);
+ set('filterMsg',minute===null?'':'Selected minute · '+bins.find(b=>b.id===minute).time);
+ for(const b of plot.querySelectorAll('.bin'))b.setAttribute('aria-pressed',String(Number(b.dataset.minute)===minute));
+ set('page',selected.length?(offset+1)+'–'+Math.min(offset+step,selected.length)+' of '+selected.length+' requests':'No matching requests');
+ el('prev').disabled=offset===0;el('next').disabled=offset+step>=selected.length
+}
+el('prev').onclick=()=>{offset-=step;render()};el('next').onclick=()=>{offset+=step;render()};
+el('reset').onclick=()=>{minute=null;offset=0;el('query').value='';el('fund').value='';render()};
+el('query').oninput=el('fund').onchange=()=>{offset=0;render()};
+el('download').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,2)],{type:'application/json'}));a.download='PaperTrailz-events.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+render();
+</script></body></html>

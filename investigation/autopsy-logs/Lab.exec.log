@@ -1,0 +1,17 @@
+Sat Dec 12 12:19:41 2026: '/tmp/ptz-tools/usr/bin/img_stat' -t "/workspace/PaperTrailz-Lab/evidence/working/E01-CampusHope.dd"
+Sat Dec 12 12:19:41 2026: '/tmp/ptz-tools/usr/bin/fsstat' -t -i raw "/workspace/PaperTrailz-Lab/evidence/working/E01-CampusHope.dd"
+Sat Dec 12 12:19:49 2026: '/tmp/ptz-tools/usr/bin/img_stat' -t "/workspace/PaperTrailz-Lab/evidence/working/E01-CampusHope.dd"
+Sat Dec 12 12:19:49 2026: '/tmp/ptz-tools/usr/bin/fsstat' -o 0 -i raw -f fat16 "/workspace/PaperTrailz-Lab/evidence/working/E01-CampusHope.dd"
+Sat Dec 12 12:19:49 2026: /bin/ln -s '/workspace/PaperTrailz-Lab/evidence/working/E01-CampusHope.dd' '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd'
+Sat Dec 12 12:20:21 2026: '/tmp/ptz-tools/usr/bin/fls' -f fat16 -la -z ''UTC'' -s '0' -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 2
+Sat Dec 12 12:20:48 2026: '/tmp/ptz-tools/usr/bin/fls' -f fat16 -la -z ''UTC'' -s '0' -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 5
+Sat Dec 12 12:20:48 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 518 | '/usr/bin/file' -z -b -
+Sat Dec 12 12:20:48 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 518 | '/usr/bin/file' -z -b -
+Sat Dec 12 12:20:48 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16   -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 518 | '/usr/bin/file' -z -b -
+Sat Dec 12 12:20:48 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16   -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 518
+Sat Dec 12 12:21:13 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 518
+Sat Dec 12 12:21:13 2026: '/tmp/ptz-tools/usr/bin/fls' -f fat16 -la -z ''UTC'' -s '0' -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 2
+Sat Dec 12 12:21:13 2026: '/tmp/ptz-tools/usr/bin/fls' -f fat16 -la -z ''UTC'' -s '0' -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 7
+Sat Dec 12 12:21:14 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 582 | '/usr/bin/file' -z -b -
+Sat Dec 12 12:21:14 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 582 | '/usr/bin/file' -z -b -
+Sat Dec 12 12:21:14 2026: '/tmp/ptz-tools/usr/bin/icat' -f fat16  -o 0 -i raw '/tmp/ptz-autopsy/PTZ01/DesignUSB/images/E01-CampusHope.dd' 582

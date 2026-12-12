@@ -1,0 +1,10 @@
+r/r 3:	CAMPUSHOPE  (Volume Label Entry)
+d/d 5:	Artwork
+r/r 518:	Artwork/Approved.png
+r/r 520:	Artwork/Draft.png
+d/d 7:	Records
+r/r 582:	Records/Approval.txt
+v/v 523203:	$MBR
+v/v 523204:	$FAT1
+v/v 523205:	$FAT2
+V/V 523206:	$OrphanFiles

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "id": {"group": null, "name": "papertrailz", "version": "1.0.0"},
+    "title": "PaperTrailz",
+    "author": [{"name": "PaperTrailz"}],
+    "description": "Inspect the local training run for link 7K2.",
+    "releaseDate": "2026-12-12"
+  },
+  "dependencies": {},
+  "tasks": [],
+  "inputGroups": {}
+}

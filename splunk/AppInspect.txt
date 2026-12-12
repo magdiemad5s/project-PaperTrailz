@@ -1,0 +1,26 @@
+Checking for an update of trusted libraries...
+Downloading an update of trusted libraries...
+Enable Python analyzer.
+Validating: papertrailz Version: 1.0.0
+................................................................................
+................................................................................
+................................................................................
+..............
+
+A default value of 25 for max-messages will be used.
+
+
+papertrailz Report Summary:
+
+         error:  0
+       failure:  0
+future_failure:  0
+       skipped:  0
+not_applicable: 161
+       warning:  0
+       success: 93
+-------------------
+         Total: 254
+
+
+

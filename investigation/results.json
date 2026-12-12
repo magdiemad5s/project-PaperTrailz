@@ -1,0 +1,42 @@
+{
+  "run": "ptz-376715307c64",
+  "link": "7K2",
+  "requests": 49,
+  "counts": {
+    "before": 4,
+    "during": 42,
+    "after": 3
+  },
+  "duration_seconds": 1020.000187,
+  "client_matches": 49,
+  "first_edit": "2026-12-12T15:13:39.412671+03:00",
+  "restored": "2026-12-12T15:30:39.412858+03:00",
+  "observations_seconds": 719.983095,
+  "captures": {
+    "baseline": {
+      "timestamp": "2026-12-12T12:13:30.256975+00:00",
+      "run_id": "ptz-376715307c64",
+      "label": "baseline",
+      "request_id": "fecf0591bb3d4cd1a9a3289bde79f9e1",
+      "status": 302,
+      "location": "/books"
+    },
+    "student": {
+      "timestamp": "2026-12-12T12:18:59.471010+00:00",
+      "run_id": "ptz-376715307c64",
+      "label": "student",
+      "request_id": "6f8e1cdaebb1443aa126d74d56aaf716",
+      "status": 302,
+      "location": "/meals"
+    },
+    "organizer": {
+      "timestamp": "2026-12-12T12:30:59.454105+00:00",
+      "run_id": "ptz-376715307c64",
+      "label": "organizer",
+      "request_id": "56faf82590a24c0fb807c92f4e1656bf",
+      "status": 302,
+      "location": "/books"
+    }
+  },
+  "url": "http://127.0.0.1:8765/r/7K2"
+}

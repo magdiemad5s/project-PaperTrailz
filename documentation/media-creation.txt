@@ -1,0 +1,28 @@
+mkfs.fat 4.2 (2021-01-31)
+ Volume in drive : is CAMPUSHOPE 
+ Volume Serial Number is B17A-7CCE
+Directory for ::/
+
+ARTWORK      <DIR>     2026-12-12  12:16  Artwork
+RECORDS      <DIR>     2026-12-12  12:16  Records
+        2 files                   0 bytes
+
+Directory for ::/Artwork
+
+.            <DIR>     2026-12-12  12:16 
+..           <DIR>     2026-12-12  12:16 
+APPROVED PNG    190699 2026-12-12  12:16  Approved.png
+DRAFT    PNG    190664 2026-12-12  12:16  Draft.png
+        4 files             381 363 bytes
+
+Directory for ::/Records
+
+.            <DIR>     2026-12-12  12:16 
+..           <DIR>     2026-12-12  12:16 
+APPROVAL TXT       240 2026-12-12  12:16  Approval.txt
+        3 files                 240 bytes
+
+Total files listed:
+        9 files             381 603 bytes
+                         16 334 848 bytes free
+

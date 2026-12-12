@@ -1,0 +1,104 @@
+<form version="1.1" theme="light">
+  <label>PaperTrailz | Donation link 7K2</label>
+  <description>PTZ-01 · Local simulation · Amman time (UTC+03:00). Counts describe requests. The detail filter affects only the final table.</description>
+  <fieldset submitButton="false">
+    <input type="dropdown" token="view_filter" searchWhenChanged="true">
+      <label>Requests to inspect</label>
+      <choice value="all">All requests</choice>
+      <choice value="/books">Textbook fund</choice>
+      <choice value="/meals">Meal fund</choice>
+      <default>all</default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Redirect requests</title>
+      <single>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="redirect" status=302
+| stats dc(request_id) AS requests</query></search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Requests sent to /meals</title>
+      <single>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="redirect" destination="/meals" status=302
+| stats dc(request_id) AS alternate_requests</query></search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Time between edits</title>
+      <single>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="change"
+| eval seconds=tonumber(epoch)
+| stats min(seconds) AS start max(seconds) AS finish count AS edits
+| eval duration=if(edits=2, tostring(round(finish-start,0),"duration"),"Check edits")
+| fields duration</query></search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Minutes with requests · Amman</title>
+      <chart>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="redirect" status=302
+| chart dc(request_id) OVER minute BY destination limit=0
+| fillnull value=0
+| sort 0 minute
+| eval minute=substr(minute,12,5)</query></search>
+        <option name="charting.chart">column</option>
+        <option name="charting.chart.stackMode">stacked</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.fieldColors">{"/books":0x1457C1,"/meals":0xB74F24}</option>
+        <option name="charting.axisTitleX.text">Time (UTC+03:00)</option>
+        <option name="charting.axisTitleY.text">Requests</option>
+        <option name="charting.axisY.minimumNumber">0</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Destination split</title>
+      <chart>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="redirect"
+| stats dc(request_id) AS requests BY destination</query></search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.seriesColors">[0x1457C1,0xB74F24]</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Configuration history · staged changes by the lab driver</title>
+      <table>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="change"
+| sort 0 num(epoch)
+| table amman actor old_destination new_destination event_id</query></search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Request details · server response and independent client receipt</title>
+      <table>
+        <search><query>| inputlookup ptz_events.csv
+| search link_id="7K2" event_type="redirect"
+| where $view_filter|s$="all" OR destination=$view_filter|s$
+| sort 0 num(epoch)
+| table amman client_label status destination received_location request_id</query></search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <option name="wrap">true</option>
+      </table>
+    </panel>
+  </row>
+</form>

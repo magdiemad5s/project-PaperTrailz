@@ -1,0 +1,40 @@
+FILE SYSTEM INFORMATION
+--------------------------------------------
+File System Type: FAT16
+
+OEM Name: mkfs.fat
+Volume ID: 0xb17a7cce
+Volume Label (Boot Sector): CAMPUSHOPE 
+Volume Label (Root Directory): CAMPUSHOPE 
+File System Type Label: FAT16   
+
+Sectors before file system: 0
+
+File System Layout (in sectors)
+Total Range: 0 - 32767
+* Reserved: 0 - 3
+** Boot Sector: 0
+* FAT 0: 4 - 35
+* FAT 1: 36 - 67
+* Data Area: 68 - 32767
+** Root Directory: 68 - 99
+** Cluster Area: 100 - 32767
+
+METADATA INFORMATION
+--------------------------------------------
+Range: 2 - 523206
+Root Directory: 2
+
+CONTENT INFORMATION
+--------------------------------------------
+Sector Size: 512
+Cluster Size: 2048
+Total Cluster Range: 2 - 8168
+
+FAT CONTENTS (in sectors)
+--------------------------------------------
+100-103 (4) -> EOF
+104-107 (4) -> EOF
+108-483 (376) -> EOF
+484-859 (376) -> EOF
+860-863 (4) -> EOF

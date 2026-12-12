@@ -1,0 +1,9 @@
+exhibit,item,source_and_scope,collected_amman,method,size,sha256
+E01,evidence/originals/E01-CampusHope.dd,FAT16 virtual USB. GNU dd copy of the file-backed lab volume,2026-12-12T15:16:23.862474+03:00,GNU dd,16777216,3d3eaafbceac5aa99b894b0e420418f6e54d30d620414a9a1448696474634c67
+E02,evidence/originals/E02-print-render.jpg,"Digital poster render. Local Chromium render of the generated print, standing in for a photo",2026-12-12T15:18:45.505758+03:00,Python shutil,122915,751399ba171b0c9922010b0129d678fad8fda14b15324cddb2f5eb7378ee7311
+E03,evidence/originals/E03-redirects.jsonl,Local Flask service. Structured redirect event with exact response path,2026-12-12T15:31:07.386439+03:00,Python shutil,12103,dd739de73c564133d35a0366c126352a08ad59f81e2c561a653ab1c50f1b8bf0
+E04,evidence/originals/E04-changes.jsonl,Driver-controlled mapping edits. Account label is a fixture,2026-12-12T15:31:07.388942+03:00,Python shutil,524,6d9354d959397d5d2d442d58e466d2fba6c3d31aa8183b09572aa4ffeeb0b4bd
+E05,evidence/originals/E05-baseline.png,Chromium 156 screenshot captured by Playwright on the campaign page,2026-12-12T15:31:07.393340+03:00,Python shutil,71391,2632c6d8460f95cf198643caf82c247da8a49feb55d91206b0cea11fd26933ff
+E05,evidence/originals/E05-student.png,Chromium 156 screenshot captured by Playwright on the campaign page,2026-12-12T15:31:07.399189+03:00,Python shutil,59279,c7ce784372b17f4ac4237507d6ee5c38a3fe92339d1497203f1ae9cd8b95f9fe
+E05,evidence/originals/E05-organizer.png,Chromium 156 screenshot captured by Playwright on the campaign page,2026-12-12T15:31:07.403224+03:00,Python shutil,71391,2632c6d8460f95cf198643caf82c247da8a49feb55d91206b0cea11fd26933ff
+E06,evidence/originals/E06-client.jsonl,Client observations of the 302 response and Location header; includes three browser checks,2026-12-12T15:31:07.409404+03:00,Python shutil,8765,3b498e9b68a328bde4bf542bc358065e0047734f394114a063339f1a416b3005
