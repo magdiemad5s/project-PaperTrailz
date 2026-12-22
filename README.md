@@ -2,7 +2,7 @@
 
 **Digital forensics lab · PTZ-01 · 12 December 2026 · Amman, Jordan**
 
-[Download the current lab](https://github.com/magdiemad5s/project-PaperTrailz/archive/refs/heads/main.zip) · [Fillable worksheet](investigation/PaperTrailz-Worksheet.pdf) · [Autopsy](#part-1-autopsy) · [CyberChef](#part-2-cyberchef) · [Splunk](#part-3-splunk-enterprise)
+[Download the current lab](https://github.com/magdiemad5s/project-PaperTrailz/archive/refs/heads/main.zip) · [Presentation](presentation/PaperTrailz-Presentation.pptx) · [Forensic report](report/PaperTrailz-Report.pdf) · [Fillable worksheet](investigation/PaperTrailz-Worksheet.pdf) · [Autopsy](#part-1-autopsy) · [CyberChef](#part-2-cyberchef) · [Splunk](#part-3-splunk-enterprise)
 
 ## The incident
 
@@ -204,6 +204,7 @@ The same link served different destinations at different times. The account labe
 
 ## Presenter and verification notes
 
+- **Report appendices.** [Evidence register](documentation/evidence-register.csv) · [Chain of custody](documentation/custody.csv) · [SHA-256 log](documentation/evidence-sha256.txt) · [Verification summary](documentation/Verification-summary.md) · [Event comparison](documentation/event-comparison.csv)
 - **11-minute class demo.** Allow one minute for the incident, three for Autopsy, two for CyberChef, four for the Splunk timeline and one for conclusions. Use the [printable poster](assets/poster/Approved.pdf) to introduce the case.
 - **Offline fallback.** Open [Dashboard.html](Dashboard.html) from the extracted folder. This separate browser dashboard includes the earlier Linux Autopsy Forensic Browser 2.24 captures. The [Windows review](investigation/windows/README.md) and [12-view register](investigation/windows/Caption-plan.csv) describe the 22 December session. Windows screenshot files are pending. The [capture script](investigation/windows/New-PaperTrailzCaptureSet.ps1) keeps originals separate from presentation crops.
 - **Secondary check.** Compare the [exhibit hashes](documentation/evidence-sha256.txt) with the [PowerShell verification](investigation/PowerShell-verification.txt). To repeat the media check, run `pwsh -NoProfile -File simulation/verify_media.ps1`.

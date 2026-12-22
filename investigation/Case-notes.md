@@ -28,4 +28,6 @@ The last pre-change response and the first edit occurred in the same second. The
 
 ## Splunk verification boundary
 
-The locally installed Splunk AppInspect CLI checked the packaged application. Summary: 93 successful, 0 failures, 0 errors, 0 warnings. See [local results](../splunk/AppInspect.txt). The standalone view and counts use the recorded source data and Python. No live Splunk Enterprise installation was available to run the dashboard searches. Confirm the displayed counts in Splunk on the presentation device.
+The locally installed Splunk AppInspect CLI checked the packaged application. Summary: 93 successful, 0 failures, 0 errors, 0 warnings. See [local results](../splunk/AppInspect.txt). The standalone view and counts use the recorded source data and Python. No live Splunk Enterprise installation was available in the original Linux lab.
+
+**Update, 22 December 2026.** The app was installed in Splunk Enterprise 10.9.0.3 on the Windows presentation computer. The dashboard counts and filter matched the recorded results. See the [verification summary](../documentation/Verification-summary.md).
