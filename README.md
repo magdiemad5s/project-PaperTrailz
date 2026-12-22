@@ -57,55 +57,50 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 ### 1. Open the disk image
 
 1. Select **Create New Case** and choose a case directory outside the evidence folders. If your existing case already contains E01, open it and go straight to the **Data Sources** tree.
+
+   Enter a case name such as `PTZ-01-Demo` and choose **Single-User**.
+
+   <img src="investigation/screenshots/windows/Autopsy-new-case.png" alt="Autopsy New Case Information window" width="700">
+
 2. For a new case, select **Add Data Source → Disk Image or VM File**. Browse to `evidence/working/E01-CampusHope.dd`. This is a 16 MiB raw disk image. The prefix `E01` is its exhibit number.
+
+   Keep the option that generates a host name.
+
+   <img src="investigation/screenshots/windows/Autopsy-host.png" alt="Autopsy Select Host step" width="700">
+
+   Choose **Disk Image or VM File**.
+
+   <img src="investigation/screenshots/windows/Autopsy-source-type.png" alt="Autopsy Select Data Source Type step with Disk Image or VM File selected" width="700">
+
+   Select the working copy and check the time zone.
+
+   <img src="investigation/screenshots/windows/Autopsy-source-path.png" alt="Autopsy Select Data Source step with the working E01 image and Asia/Amman" width="700">
+
 3. Choose **Asia/Amman**. Leave optional ingest modules unchecked for this file inspection and finish adding the source.
+
+   Choose **Deselect All** in Configure Ingest.
+
+   <img src="investigation/screenshots/windows/Autopsy-ingest.png" alt="Autopsy Configure Ingest step with the listed modules unchecked" width="700">
+
 4. Expand **Data Sources**, then the host and **E01-CampusHope.dd**. Select the image. Record the volume label and the two case folders. [View 06 notes](investigation/windows/README.md#06-data-source) · [File listing](investigation/fls.txt)
-
-<details>
-<summary>See the setup screens</summary>
-
-**New case.** Enter a case name such as `PTZ-01-Demo`. Keep the base directory outside the evidence folders and choose **Single-User**.
-
-![Autopsy New Case Information window](investigation/screenshots/windows/Autopsy-new-case.png)
-
-**Host.** Keep the option that generates a host name from the data source.
-
-![Autopsy Select Host step](investigation/screenshots/windows/Autopsy-host.png)
-
-**Type.** Choose **Disk Image or VM File**.
-
-![Autopsy Select Data Source Type step with Disk Image or VM File selected](investigation/screenshots/windows/Autopsy-source-type.png)
-
-**Image.** Browse to the copy in `evidence/working` and set the time zone.
-
-![Autopsy Select Data Source step with the working E01 image and Asia/Amman](investigation/screenshots/windows/Autopsy-source-path.png)
-
-**Ingest.** Choose **Deselect All**.
-
-![Autopsy Configure Ingest step with the listed modules unchecked](investigation/screenshots/windows/Autopsy-ingest.png)
-
-</details>
 
 ### 2. Identify the approved poster
 
 1. Open **Artwork**. Select each PNG and inspect the **Application** tab. Record both filenames and sizes. Which record could confirm the intended print version?
+
+   <img src="investigation/screenshots/windows/Autopsy-artwork.png" alt="Autopsy with the Artwork folder open and Approved.png selected" width="700">
+
 2. Open **Records → Approval.txt → Text → Extracted Text**. Zoom in until you can read the entire SHA-256 value. Record the approved filename and all 64 hexadecimal characters in the worksheet.
+
+   <img src="investigation/screenshots/windows/Autopsy-approval.png" alt="Autopsy showing the text of Approval.txt with its SHA-256 value" width="800">
+
 3. Return to **Artwork**. Right-click the file named in the approval, choose **Extract File(s)** and save it to your separate case folder. Keep the other PNG available for comparison.
 
-<details>
-<summary>See the Autopsy screens</summary>
+   <img src="investigation/screenshots/windows/Autopsy-extract.png" alt="Autopsy Save window exporting Approved.png to the Export folder" width="800">
 
-![Autopsy with the Artwork folder open and Approved.png selected](investigation/screenshots/windows/Autopsy-artwork.png)
+   The exported file appears in the `Export` folder of your case.
 
-![Autopsy showing the text of Approval.txt with its SHA-256 value](investigation/screenshots/windows/Autopsy-approval.png)
-
-**Extract File(s)** opens this window. Save the PNG in the `Export` folder of your case.
-
-![Autopsy Save window exporting Approved.png to the Export folder](investigation/screenshots/windows/Autopsy-extract.png)
-
-![File Explorer showing Approved.png in the case Export folder](investigation/screenshots/windows/Export-folder.png)
-
-</details>
+   <img src="investigation/screenshots/windows/Export-folder.png" alt="File Explorer showing Approved.png in the case Export folder" width="700">
 
 [View 07 artwork notes](investigation/windows/README.md#07-artwork) · [View 08 approval notes](investigation/windows/README.md#08-print-approval)
 
@@ -116,24 +111,14 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 ### 3. Verify the export
 
 1. Start with an empty recipe. In **Input**, choose **Open file as input** and select your exported PNG.
+
+   <img src="investigation/screenshots/windows/CyberChef-open-file.png" alt="CyberChef Open file as input window with Approved.png selected">
+
 2. Drag **SHA2** into the recipe. Set **Size** to `256` and **Rounds** to `64`. Enable **Auto Bake** or select **Bake**.
+
+   <img src="investigation/screenshots/windows/CyberChef-SHA256.png" alt="CyberChef SHA2 settings and output for the approved artwork">
+
 3. Compare the complete output with the value from `Approval.txt`. If they differ, check the filename, input size and recipe before continuing. Record any discrepancy.
-
-<details>
-<summary>See how to open the exported file</summary>
-
-![CyberChef Open file as input window with Approved.png selected](investigation/screenshots/windows/CyberChef-open-file.png)
-
-</details>
-
-<details>
-<summary>Check your work against the lab SHA2 screen</summary>
-
-![CyberChef SHA2 settings and output for the approved artwork](investigation/screenshots/windows/CyberChef-SHA256.png)
-
-The digest identifies the artwork within this exercise.
-
-</details>
 
 **PowerShell alternative.** Hash the exported file from Windows and compare the result with `Approval.txt`. Change the path to match your case folder. You still need CyberChef for the QR codes.
 
@@ -141,17 +126,18 @@ The digest identifies the artwork within this exercise.
 (Get-FileHash -Algorithm SHA256 "F:\PTZ-01-Demo\Export\Approved.png").Hash.ToLower()
 ```
 
-<details>
-<summary>Check your work against the PowerShell result</summary>
-
-![PowerShell SHA-256 output for the exported Approved.png, with the file shown in the Export folder](investigation/screenshots/windows/PowerShell-SHA256.png)
-
-</details>
+<img src="investigation/screenshots/windows/PowerShell-SHA256.png" alt="PowerShell SHA-256 output for the exported Approved.png, with the file shown in the Export folder" width="800">
 
 ### 4. Compare the QR codes
 
 1. Remove **SHA2** from the recipe. Keep the exported PNG as input. Add **Parse QR Code** and uncheck **Normalise image**.
+
+   <img src="investigation/screenshots/windows/CyberChef-approved.png" alt="Parse QR Code result for Approved.png">
+
 2. Copy the full output as text. Load `evidence/working/E02-print-render.jpg` and record its output separately.
+
+   <img src="investigation/screenshots/windows/CyberChef-render.png" alt="Parse QR Code result for E02-print-render.jpg">
+
 3. Compare the scheme, host, port and path. Copy the characters after `/r/` exactly. That identifier connects the artwork to the service logs. Leave the loopback address unopened.
 
 | Artwork exported from E01 | E02 digital print render |
@@ -160,22 +146,14 @@ The digest identifies the artwork within this exercise.
 
 These are the case files. Compare their **decoded text** even when their formats, sizes and appearance differ.
 
-<details>
-<summary>Compare the two CyberChef outputs</summary>
-
-![Parse QR Code result for Approved.png](investigation/screenshots/windows/CyberChef-approved.png)
-
-![Parse QR Code result for E02-print-render.jpg](investigation/screenshots/windows/CyberChef-render.png)
-
-From the original lab: [Approved PNG result](investigation/screenshots/CyberChef-approved.png) · [E02 JPEG result](investigation/screenshots/CyberChef-render.png)
-
-</details>
-
 ## Part 3. Splunk Enterprise
 
 ### 5. Open the case and confirm the lookup
 
 1. Sign in to Splunk Web. If PaperTrailz is already installed, open it. Otherwise choose **Apps → Manage Apps → Install app from file** and select [splunk/PaperTrailz.spl](splunk/PaperTrailz.spl). Follow any restart prompt.
+
+   <img src="investigation/screenshots/windows/Splunk-app.png" alt="Splunk Manage Apps row showing PaperTrailz 1.0.0 enabled">
+
 2. In **Apps → PaperTrailz**, open **Search**. Run the following search. Confirm there is one run and that `link_id` matches your QR result.
 
 ```spl
@@ -183,14 +161,7 @@ From the original lab: [Approved PNG result](investigation/screenshots/CyberChef
 | stats count AS rows dc(event_id) AS unique_events BY run_id link_id event_type
 ```
 
-<details>
-<summary>Check your work against the installed app and first search</summary>
-
-![Splunk Manage Apps row showing PaperTrailz 1.0.0 enabled](investigation/screenshots/windows/Splunk-app.png)
-
-![Splunk search showing 2 change events and 49 redirect events for link 7K2](investigation/screenshots/windows/Splunk-first-search.png)
-
-</details>
+<img src="investigation/screenshots/windows/Splunk-first-search.png" alt="Splunk search showing 2 change events and 49 redirect events for link 7K2">
 
 The app includes [one lookup](splunk/papertrailz/lookups/ptz_events.csv) built from E03, E04 and E06. It already pairs redirects with receipts by request ID. Importing the same records again could double-count traffic. If Splunk cannot find the lookup, check that Search is open inside PaperTrailz or use the [lookup setup guide](splunk/README.md#lookup-only-route).
 
@@ -198,12 +169,7 @@ The app includes [one lookup](splunk/papertrailz/lookups/ptz_events.csv) built f
 
 Open **PaperTrailz | Donation link 7K2** and set **Requests to inspect** to **All requests**. Read the summary and charts, then scroll to **Configuration history** and **Request details**. Return to **Search** and run each query separately. In **Statistics**, keep all fractional seconds.
 
-<details>
-<summary>Check your work against the dashboard</summary>
-
-![PaperTrailz dashboard totals, request timeline and destination split](investigation/screenshots/windows/Splunk-dashboard.png)
-
-</details>
+<img src="investigation/screenshots/windows/Splunk-dashboard.png" alt="PaperTrailz dashboard totals, request timeline and destination split">
 
 **A. Which edits changed the destination?**
 
@@ -214,14 +180,9 @@ Open **PaperTrailz | Donation link 7K2** and set **Requests to inspect** to **Al
 | table amman actor old_destination new_destination
 ```
 
+<img src="investigation/screenshots/windows/Splunk-changes.png" alt="Splunk search results listing the two changes to link 7K2">
+
 Record both times and paths. Subtract the first timestamp from the second. Compare the result with the dashboard’s rounded interval.
-
-<details>
-<summary>Check your work against search A</summary>
-
-![Splunk search results listing the two changes to link 7K2](investigation/screenshots/windows/Splunk-changes.png)
-
-</details>
 
 **B. How many distinct requests went to each page?**
 
@@ -231,16 +192,11 @@ Record both times and paths. Subtract the first timestamp from the second. Compa
 | stats dc(request_id) AS requests BY destination
 ```
 
+<img src="investigation/screenshots/windows/Splunk-counts.png" alt="Splunk search showing 7 requests to /books and 42 to /meals">
+
 Switch between **Textbook fund** and **Meal fund** on the dashboard. Only the bottom detail table should change. The summary covers the full case.
 
-<details>
-<summary>Check your work against search B and the filter</summary>
-
-![Splunk search showing 7 requests to /books and 42 to /meals](investigation/screenshots/windows/Splunk-counts.png)
-
-![PaperTrailz dashboard filtered to Meal fund, with only /meals rows in the request table](investigation/screenshots/windows/Splunk-meal-filter.png)
-
-</details>
+<img src="investigation/screenshots/windows/Splunk-meal-filter.png" alt="PaperTrailz dashboard filtered to Meal fund, with only /meals rows in the request table">
 
 **C. What did the student and organizer receive?**
 
@@ -252,14 +208,9 @@ Switch between **Textbook fund** and **Meal fund** on the dashboard. Only the bo
 | table amman client_label status destination received_location request_id
 ```
 
+<img src="investigation/screenshots/windows/Splunk-student-organizer.png" alt="Splunk search showing the student sent to /meals and the organizer sent to /books">
+
 Copy each `request_id`. Find it in both E03 and E06 using a text editor. Compare the server’s `destination` with the client’s `location` and check the corresponding E05 image. The lookup’s `amman` field gives the server event time in UTC+03:00. Raw log timestamps use UTC. The client records receipt slightly later.
-
-<details>
-<summary>Check your work against search C</summary>
-
-![Splunk search showing the student sent to /meals and the organizer sent to /books](investigation/screenshots/windows/Splunk-student-organizer.png)
-
-</details>
 
 **D. Do all the receipts agree?**
 
@@ -270,14 +221,9 @@ Copy each `request_id`. Find it in both E03 and E06 using a text editor. Compare
 | stats count AS redirects dc(request_id) AS distinct_requests sum(mismatch) AS mismatches
 ```
 
+<img src="investigation/screenshots/windows/Splunk-receipts.png" alt="Splunk search showing 49 redirects, 49 distinct requests and 0 mismatches">
+
 Compare the row count, distinct request count and mismatch count. Explain why an HTTP 302 response alone cannot establish that a person viewed the destination.
-
-<details>
-<summary>Check your work against search D</summary>
-
-![Splunk search showing 49 redirects, 49 distinct requests and 0 mismatches](investigation/screenshots/windows/Splunk-receipts.png)
-
-</details>
 
 ## Investigation worksheet
 
