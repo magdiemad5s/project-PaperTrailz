@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Keep private screenshot packages and full Windows desktop captures local.
+PaperTrailz-Windows-Screenshots.zip
+PaperTrailz-Windows-Crops.zip
+PTZ-2026-12-22-*/
+investigation/windows/Originals/
+investigation/windows/captions.csv
