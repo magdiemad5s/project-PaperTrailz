@@ -1,7 +1,7 @@
 # Windows capture record
 
 **22 December 2026 · UTC+03:00**
-The 12 Windows previews cover all 11 items in the capture brief. Two overlapping views show the Splunk dashboard. The [caption plan](Caption-plan.csv) records the visible results for each view. Seven [cropped screenshots](../screenshots/windows/) are published. The original PNGs stay private and the full verified crop set is pending. The blank capture times and SHA-256 fields require the original autosaves.
+The 12 Windows previews cover all 11 items in the capture brief. Two overlapping views show the Splunk dashboard. The [caption plan](Caption-plan.csv) records the visible results for each view. The published [cropped screenshots](../screenshots/windows/) include setup steps captured later that evening in a separate demonstration case, `PTZ-01-Demo`. The original PNGs stay private and the full verified crop set is pending. The blank capture times and SHA-256 fields require the original autosaves.
 
 The incident took place in a controlled simulation on **12 December 2026**. The times below come from the simulated server records in Amman time. The Splunk search time range describes the search session. Neither supplies a screenshot timestamp.
 

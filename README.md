@@ -61,6 +61,31 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 3. Choose **Asia/Amman**. Leave optional ingest modules unchecked for this file inspection and finish adding the source.
 4. Expand **Data Sources**, then the host and **E01-CampusHope.dd**. Select the image. Record the volume label and the two case folders. [View 06 notes](investigation/windows/README.md#06-data-source) · [File listing](investigation/fls.txt)
 
+<details>
+<summary>See the setup screens</summary>
+
+**New case.** Enter a case name such as `PTZ-01-Demo`. Keep the base directory outside the evidence folders and choose **Single-User**.
+
+![Autopsy New Case Information window](investigation/screenshots/windows/Autopsy-new-case.png)
+
+**Host.** Keep the option that generates a host name from the data source.
+
+![Autopsy Select Host step](investigation/screenshots/windows/Autopsy-host.png)
+
+**Type.** Choose **Disk Image or VM File**.
+
+![Autopsy Select Data Source Type step with Disk Image or VM File selected](investigation/screenshots/windows/Autopsy-source-type.png)
+
+**Image.** Browse to the copy in `evidence/working` and set the time zone.
+
+![Autopsy Select Data Source step with the working E01 image and Asia/Amman](investigation/screenshots/windows/Autopsy-source-path.png)
+
+**Ingest.** Choose **Deselect All**.
+
+![Autopsy Configure Ingest step with the listed modules unchecked](investigation/screenshots/windows/Autopsy-ingest.png)
+
+</details>
+
 ### 2. Identify the approved poster
 
 1. Open **Artwork**. Select each PNG and inspect the **Application** tab. Record both filenames and sizes. Which record could confirm the intended print version?
@@ -73,6 +98,12 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 ![Autopsy with the Artwork folder open and Approved.png selected](investigation/screenshots/windows/Autopsy-artwork.png)
 
 ![Autopsy showing the text of Approval.txt with its SHA-256 value](investigation/screenshots/windows/Autopsy-approval.png)
+
+**Extract File(s)** opens this window. Save the PNG in the `Export` folder of your case.
+
+![Autopsy Save window exporting Approved.png to the Export folder](investigation/screenshots/windows/Autopsy-extract.png)
+
+![File Explorer showing Approved.png in the case Export folder](investigation/screenshots/windows/Export-folder.png)
 
 </details>
 
@@ -89,6 +120,13 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 3. Compare the complete output with the value from `Approval.txt`. If they differ, check the filename, input size and recipe before continuing. Record any discrepancy.
 
 <details>
+<summary>See how to open the exported file</summary>
+
+![CyberChef Open file as input window with Approved.png selected](investigation/screenshots/windows/CyberChef-open-file.png)
+
+</details>
+
+<details>
 <summary>Check your work against the lab SHA2 screen</summary>
 
 ![CyberChef SHA2 settings and output for the approved artwork](investigation/screenshots/windows/CyberChef-SHA256.png)
@@ -96,6 +134,12 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 The digest identifies the artwork within this exercise.
 
 </details>
+
+**PowerShell alternative.** Hash the exported file from Windows and compare the result with `Approval.txt`. Change the path to match your case folder. You still need CyberChef for the QR codes.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 "F:\PTZ-01-Demo\Export\Approved.png").Hash.ToLower()
+```
 
 ### 4. Compare the QR codes
 
@@ -131,6 +175,15 @@ From the original lab: [Approved PNG result](investigation/screenshots/CyberChef
 | inputlookup ptz_events.csv
 | stats count AS rows dc(event_id) AS unique_events BY run_id link_id event_type
 ```
+
+<details>
+<summary>Check your work against the installed app and first search</summary>
+
+![Splunk Manage Apps row showing PaperTrailz 1.0.0 enabled](investigation/screenshots/windows/Splunk-app.png)
+
+![Splunk search showing 2 change events and 49 redirect events for link 7K2](investigation/screenshots/windows/Splunk-first-search.png)
+
+</details>
 
 The app includes [one lookup](splunk/papertrailz/lookups/ptz_events.csv) built from E03, E04 and E06. It already pairs redirects with receipts by request ID. Importing the same records again could double-count traffic. If Splunk cannot find the lookup, check that Search is open inside PaperTrailz or use the [lookup setup guide](splunk/README.md#lookup-only-route).
 
@@ -173,6 +226,15 @@ Record both times and paths. Subtract the first timestamp from the second. Compa
 
 Switch between **Textbook fund** and **Meal fund** on the dashboard. Only the bottom detail table should change. The summary covers the full case.
 
+<details>
+<summary>Check your work against search B and the filter</summary>
+
+![Splunk search showing 7 requests to /books and 42 to /meals](investigation/screenshots/windows/Splunk-counts.png)
+
+![PaperTrailz dashboard filtered to Meal fund, with only /meals rows in the request table](investigation/screenshots/windows/Splunk-meal-filter.png)
+
+</details>
+
 **C. What did the student and organizer receive?**
 
 ```spl
@@ -185,6 +247,13 @@ Switch between **Textbook fund** and **Meal fund** on the dashboard. Only the bo
 
 Copy each `request_id`. Find it in both E03 and E06 using a text editor. Compare the server’s `destination` with the client’s `location` and check the corresponding E05 image. The lookup’s `amman` field gives the server event time in UTC+03:00. Raw log timestamps use UTC. The client records receipt slightly later.
 
+<details>
+<summary>Check your work against search C</summary>
+
+![Splunk search showing the student sent to /meals and the organizer sent to /books](investigation/screenshots/windows/Splunk-student-organizer.png)
+
+</details>
+
 **D. Do all the receipts agree?**
 
 ```spl
@@ -195,6 +264,13 @@ Copy each `request_id`. Find it in both E03 and E06 using a text editor. Compare
 ```
 
 Compare the row count, distinct request count and mismatch count. Explain why an HTTP 302 response alone cannot establish that a person viewed the destination.
+
+<details>
+<summary>Check your work against search D</summary>
+
+![Splunk search showing 49 redirects, 49 distinct requests and 0 mismatches](investigation/screenshots/windows/Splunk-receipts.png)
+
+</details>
 
 ## Investigation worksheet
 
@@ -233,7 +309,7 @@ The same link served different destinations at different times. The account labe
 
 - **Report appendices.** [Evidence register](documentation/evidence-register.csv) · [Chain of custody](documentation/custody.csv) · [SHA-256 log](documentation/evidence-sha256.txt) · [Verification summary](documentation/Verification-summary.md) · [Event comparison](documentation/event-comparison.csv)
 - **11-minute class demo.** Allow one minute for the incident, three for Autopsy, two for CyberChef, four for the Splunk timeline and one for conclusions. Use the [printable poster](assets/poster/Approved.pdf) to introduce the case.
-- **Offline fallback.** Open [Dashboard.html](Dashboard.html) from the extracted folder. This separate browser dashboard includes the earlier Linux Autopsy Forensic Browser 2.24 captures. The [Windows review](investigation/windows/README.md) and [12-view register](investigation/windows/Caption-plan.csv) describe the 22 December session. Seven cropped [Windows screenshots](investigation/screenshots/windows/) appear in the steps above. The [capture script](investigation/windows/New-PaperTrailzCaptureSet.ps1) keeps originals separate from presentation crops.
+- **Offline fallback.** Open [Dashboard.html](Dashboard.html) from the extracted folder. This separate browser dashboard includes the earlier Linux Autopsy Forensic Browser 2.24 captures. The [Windows review](investigation/windows/README.md) and [12-view register](investigation/windows/Caption-plan.csv) describe the 22 December session. Cropped [Windows screenshots](investigation/screenshots/windows/) appear in the steps above. The [capture script](investigation/windows/New-PaperTrailzCaptureSet.ps1) keeps originals separate from presentation crops.
 - **Secondary check.** Compare the [exhibit hashes](documentation/evidence-sha256.txt) with the [PowerShell verification](investigation/PowerShell-verification.txt). To repeat the media check, run `pwsh -NoProfile -File simulation/verify_media.ps1`.
 - **Lab preparation.** The [proposal](proposal/PaperTrailz_Solo_Proposal.pdf) described a physical USB, FTK Imager and a photograph. The [recorded exercise](documentation/Tools.md) used GNU dd on a file-backed FAT16 volume and a digital print rendering. The [reproduction guide](simulation/README.md) is for a separate run. Preserve this package.
 
