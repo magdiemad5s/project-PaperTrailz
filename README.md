@@ -67,6 +67,15 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 2. Open **Records → Approval.txt → Text → Extracted Text**. Zoom in until you can read the entire SHA-256 value. Record the approved filename and all 64 hexadecimal characters in the worksheet.
 3. Return to **Artwork**. Right-click the file named in the approval, choose **Extract File(s)** and save it to your separate case folder. Keep the other PNG available for comparison.
 
+<details>
+<summary>See the Autopsy screens</summary>
+
+![Autopsy with the Artwork folder open and Approved.png selected](investigation/screenshots/windows/Autopsy-artwork.png)
+
+![Autopsy showing the text of Approval.txt with its SHA-256 value](investigation/screenshots/windows/Autopsy-approval.png)
+
+</details>
+
 [View 07 artwork notes](investigation/windows/README.md#07-artwork) · [View 08 approval notes](investigation/windows/README.md#08-print-approval)
 
 **Next, open CyberChef** with the exported PNG, the reference digest and E02 ready. Hash the exported file. A screenshot of its preview has different bytes.
@@ -82,9 +91,9 @@ It checks the [custody log](documentation/custody.csv) and [file inventory](SHA2
 <details>
 <summary>Check your work against the lab SHA2 screen</summary>
 
-![CyberChef SHA2 settings and output for the approved artwork](investigation/screenshots/CyberChef-SHA256.jpg)
+![CyberChef SHA2 settings and output for the approved artwork](investigation/screenshots/windows/CyberChef-SHA256.png)
 
-This screenshot comes from the separate lab workspace. The digest identifies the artwork within this exercise.
+The digest identifies the artwork within this exercise.
 
 </details>
 
@@ -101,9 +110,13 @@ This screenshot comes from the separate lab workspace. The digest identifies the
 These are the case files. Compare their **decoded text** even when their formats, sizes and appearance differ.
 
 <details>
-<summary>Compare the two CyberChef outputs from the original lab</summary>
+<summary>Compare the two CyberChef outputs</summary>
 
-[Approved PNG result](investigation/screenshots/CyberChef-approved.png) · [E02 JPEG result](investigation/screenshots/CyberChef-render.png)
+![Parse QR Code result for Approved.png](investigation/screenshots/windows/CyberChef-approved.png)
+
+![Parse QR Code result for E02-print-render.jpg](investigation/screenshots/windows/CyberChef-render.png)
+
+From the original lab: [Approved PNG result](investigation/screenshots/CyberChef-approved.png) · [E02 JPEG result](investigation/screenshots/CyberChef-render.png)
 
 </details>
 
@@ -125,6 +138,13 @@ The app includes [one lookup](splunk/papertrailz/lookups/ptz_events.csv) built f
 
 Open **PaperTrailz | Donation link 7K2** and set **Requests to inspect** to **All requests**. Read the summary and charts, then scroll to **Configuration history** and **Request details**. Return to **Search** and run each query separately. In **Statistics**, keep all fractional seconds.
 
+<details>
+<summary>Check your work against the dashboard</summary>
+
+![PaperTrailz dashboard totals, request timeline and destination split](investigation/screenshots/windows/Splunk-dashboard.png)
+
+</details>
+
 **A. Which edits changed the destination?**
 
 ```spl
@@ -135,6 +155,13 @@ Open **PaperTrailz | Donation link 7K2** and set **Requests to inspect** to **Al
 ```
 
 Record both times and paths. Subtract the first timestamp from the second. Compare the result with the dashboard’s rounded interval.
+
+<details>
+<summary>Check your work against search A</summary>
+
+![Splunk search results listing the two changes to link 7K2](investigation/screenshots/windows/Splunk-changes.png)
+
+</details>
 
 **B. How many distinct requests went to each page?**
 
@@ -206,7 +233,7 @@ The same link served different destinations at different times. The account labe
 
 - **Report appendices.** [Evidence register](documentation/evidence-register.csv) · [Chain of custody](documentation/custody.csv) · [SHA-256 log](documentation/evidence-sha256.txt) · [Verification summary](documentation/Verification-summary.md) · [Event comparison](documentation/event-comparison.csv)
 - **11-minute class demo.** Allow one minute for the incident, three for Autopsy, two for CyberChef, four for the Splunk timeline and one for conclusions. Use the [printable poster](assets/poster/Approved.pdf) to introduce the case.
-- **Offline fallback.** Open [Dashboard.html](Dashboard.html) from the extracted folder. This separate browser dashboard includes the earlier Linux Autopsy Forensic Browser 2.24 captures. The [Windows review](investigation/windows/README.md) and [12-view register](investigation/windows/Caption-plan.csv) describe the 22 December session. Windows screenshot files are pending. The [capture script](investigation/windows/New-PaperTrailzCaptureSet.ps1) keeps originals separate from presentation crops.
+- **Offline fallback.** Open [Dashboard.html](Dashboard.html) from the extracted folder. This separate browser dashboard includes the earlier Linux Autopsy Forensic Browser 2.24 captures. The [Windows review](investigation/windows/README.md) and [12-view register](investigation/windows/Caption-plan.csv) describe the 22 December session. Seven cropped [Windows screenshots](investigation/screenshots/windows/) appear in the steps above. The [capture script](investigation/windows/New-PaperTrailzCaptureSet.ps1) keeps originals separate from presentation crops.
 - **Secondary check.** Compare the [exhibit hashes](documentation/evidence-sha256.txt) with the [PowerShell verification](investigation/PowerShell-verification.txt). To repeat the media check, run `pwsh -NoProfile -File simulation/verify_media.ps1`.
 - **Lab preparation.** The [proposal](proposal/PaperTrailz_Solo_Proposal.pdf) described a physical USB, FTK Imager and a photograph. The [recorded exercise](documentation/Tools.md) used GNU dd on a file-backed FAT16 volume and a digital print rendering. The [reproduction guide](simulation/README.md) is for a separate run. Preserve this package.
 

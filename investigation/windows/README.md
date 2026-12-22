@@ -1,13 +1,13 @@
 # Windows capture record
 
 **22 December 2026 · UTC+03:00**
-The 12 Windows previews cover all 11 items in the capture brief. Two overlapping views show the Splunk dashboard. The [caption plan](Caption-plan.csv) records the visible results for each view. The original PNGs and verified crops are pending. The blank capture times and SHA-256 fields require the original autosaves.
+The 12 Windows previews cover all 11 items in the capture brief. Two overlapping views show the Splunk dashboard. The [caption plan](Caption-plan.csv) records the visible results for each view. Seven [cropped screenshots](../screenshots/windows/) are published. The original PNGs stay private and the full verified crop set is pending. The blank capture times and SHA-256 fields require the original autosaves.
 
 The incident took place in a controlled simulation on **12 December 2026**. The times below come from the simulated server records in Amman time. The Splunk search time range describes the search session. Neither supplies a screenshot timestamp.
 
 ## Autopsy 4.23.1 on Windows
 
-These steps follow the three Windows previews. The links open the disk image, listing and exported files from the case. The Windows screenshots are pending.
+These steps follow the three Windows previews. The links open the disk image, listing and exported files from the case. The Windows captures of the artwork and approval steps are in the [cropped screenshots](../screenshots/windows/).
 
 ### 06 Data source
 
