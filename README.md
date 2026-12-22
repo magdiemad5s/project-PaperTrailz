@@ -141,6 +141,13 @@ The digest identifies the artwork within this exercise.
 (Get-FileHash -Algorithm SHA256 "F:\PTZ-01-Demo\Export\Approved.png").Hash.ToLower()
 ```
 
+<details>
+<summary>Check your work against the PowerShell result</summary>
+
+![PowerShell SHA-256 output for the exported Approved.png, with the file shown in the Export folder](investigation/screenshots/windows/PowerShell-SHA256.png)
+
+</details>
+
 ### 4. Compare the QR codes
 
 1. Remove **SHA2** from the recipe. Keep the exported PNG as input. Add **Parse QR Code** and uncheck **Normalise image**.
